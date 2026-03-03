@@ -1,0 +1,83 @@
+﻿@{
+
+Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+var customers = ViewBag.Customers;
+
+}
+<div class="admin-content">
+    
+    <div class="top-bar d-flex">
+<div class="top-bar-left">
+<h1 class="mb-4">Customer Details</h1>
+<p class="text-muted">View all customers and change their access</p>
+</div>
+<div class="top-bar-right">
+<div class="datetime-display text-end">
+<p class="time fw-bold" id="currentTime">@DateTime.Now.ToString("HH:mm:ss")</p>
+<p class="date text-muted" id="currentDate">@DateTime.Now.ToString("dddd, MMMM d, yyyy")</p>
+</div>
+</div>
+</div>
+ 
+    <!-- Search Bar -->
+    <input type="text" class="form-control mb-3" placeholder="Search by name or email"
+        onkeyup="filterTable(this.value)" />
+    <!-- Customer Table -->
+    <div class="admin-table-container">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="dataTable">
+
+                @foreach (var c in customers)
+
+                {
+                <tr>
+                    <td>@c.Name</td>
+                    <td>@c.Email</td>
+                    <td>@(c.MobileNumber ?? "N/A")</td>
+                    <td class="status-cell">
+                        <form asp-action="ToggleUserStatus" method="post">
+                            <input type="hidden" name="userId" value="@c.UserId" />
+                            <label class="switch">
+                                <input type="checkbox" onchange="this.form.submit()" @(c.IsActive ? "checked" : "" ) />
+                                <span class="slider"></span>
+                            </label>
+                        </form>
+                    </td>
+                </tr>
+
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+
+    function filterTable(value) {
+
+        value = value.toLowerCase();
+
+        document.querySelectorAll("#dataTable tr").forEach(row => {
+
+            row.style.display = row.innerText.toLowerCase().includes(value)
+
+                ? ""
+
+                : "none";
+
+        });
+
+    }
+</script>
+
+}

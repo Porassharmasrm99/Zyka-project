@@ -1,0 +1,175 @@
+﻿/* STAFF PORTAL CONSOLIDATED STYLES */
+
+/* ---------- 1. DESIGN TOKENS (GLOBAL VARIABLES) ---------- */
+:root {
+    --gold: #D4AF37;
+    --dark-green: #2C5F2D;
+    --light-green: #97BC62;
+    --beige: #F5F5DC;
+    --cream: #FAF8F3;
+    --white: #FFFFFF;
+    --gray-light: #F8F9FA;
+    --gray-medium: #6C757D;
+    --gray-dark: #495057;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- 2. GLOBAL RESET & LAYOUT ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    min-height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--cream);
+    color: var(--gray-dark);
+    overflow-x: hidden;
+}
+
+main[role="main"] {
+    margin-left: 260px;
+    min-height: 100vh;
+    padding: 2rem;
+    transition: margin-left 0.25s ease;
+}
+
+/* ---------- 3. SIDEBAR & NAVIGATION ---------- */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: 260px;
+    background: #370d08;
+    padding: 2rem 0;
+    z-index: 1000;
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-brand {
+    padding: 0px 0px 32px 34px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 2rem;
+}
+
+.nav-link-custom {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.875rem 1.5rem;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+    .nav-link-custom:hover {
+        background-color: #FFFFFF;
+        color: black;
+    }
+
+/* ---------- 4. TOP BAR (ALIGNED) ---------- */
+.top-bar {
+    background: var(--white);
+    padding: 1.25rem 2rem;
+    box-shadow: var(--shadow);
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* NEW ALIGNMENT CODE FOR CALENDAR PLACE */
+.top-bar-right {
+    display: flex;
+    align-items: center; /* Vertically centers the calendar and clock */
+    gap: 1.5rem; /* Adds space between calendar and clock */
+}
+
+    .top-bar-right form {
+        margin: 0; /* Removes default form margins that break alignment */
+        display: flex;
+    }
+
+    .top-bar-right input[type="date"] {
+        height: 38px; /* Standard height to match clock area */
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        padding: 0 10px;
+    }
+
+.datetime-display {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+    .datetime-display .time {
+        font-weight: bold;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .datetime-display .date {
+        font-size: 0.85rem;
+        margin: 0;
+        color: var(--gray-medium);
+    }
+
+/* ---------- 5. TABLES & CARDS ---------- */
+.table-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(44, 95, 45, 0.05);
+    height: 100%;
+}
+
+.status-badge {
+    padding: 0.375rem 0.875rem;
+    color: white;
+    border-radius: 20px;
+    background: Green;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.table-container {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin: 20px;
+    padding: 20px;
+}
+
+.query-text {
+    max-width: 300px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+}
+
+/* ---------- 6. RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    main[role="main"] {
+        margin-left: 0;
+        padding: 1rem;
+    }
+}
